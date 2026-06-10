@@ -1,0 +1,6 @@
+{
+  "name": "Dr. V.B. Srivastava Clinic",
+  "description": "Premium online booking and digital consultation platform for Dr. V.B. Srivastava (M.D. Medicine), general physician and diabetes specialist in Kidwai Nagar, Kanpur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

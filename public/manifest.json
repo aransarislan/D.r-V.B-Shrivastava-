@@ -1,0 +1,23 @@
+{
+  "short_name": "Dr Srivastava Clinic",
+  "name": "Dr. V.B. Srivastava Clinic",
+  "description": "Book doctor appointments, teleconsultations, and access reliable health tips with Dr. V.B. Srivastava (M.D. Medicine) in Kidwai Nagar, Kanpur.",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=192&auto=format&fit=crop",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=512&auto=format&fit=crop",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#0d9488",
+  "display": "standalone",
+  "orientation": "portrait"
+}

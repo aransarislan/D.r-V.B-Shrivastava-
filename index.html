@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. V.B. Srivastava Clinic | Specialist Physician Kanpur Uttar Pradesh</title>
+    <!-- SEO Optimization Meta Tags -->
+    <meta name="description" content="Book appointments & teleconsultations with Dr. V.B. Srivastava, M.D. (Medicine) - Leading Specialist for Diabetes, Blood Pressure, & General Medicine in Kidwai Nagar, Kanpur." />
+    <meta name="keywords" content="Best Physician in Kidwai Nagar Kanpur, Diabetes Doctor in Kanpur, BP Specialist in Kanpur, General Physician Near Me, Dr. V.B. Srivastava Kanpur, Internal Medicine Kanpur, Kanpur Diabetologist" />
+    <meta name="author" content="Dr. V.B. Srivastava Clinic" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0d9488" />
+
+    <!-- Early Theme Loader Script to prevent FOUC -->
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 selection:bg-teal-500 selection:text-white antialiased transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('Service Worker registered successfully:', reg.scope))
+            .catch(err => console.log('Service Worker registration failed:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
+

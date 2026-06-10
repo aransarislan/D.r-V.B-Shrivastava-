@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // High-security utility functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && 
+             request.auth.token.email == 'ba4066924@gmail.com' && 
+             request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Appointment validator helper (Strict Schema)
+    function isValidAppointment(data) {
+      return data.patientName is string &&
+             data.patientName.size() >= 2 &&
+             data.patientName.size() <= 100 &&
+             data.phone is string &&
+             data.phone.size() >= 8 &&
+             data.phone.size() <= 15 &&
+             data.age is int &&
+             data.age >= 1 &&
+             data.age <= 120 &&
+             data.gender in ['Male', 'Female', 'Other'] &&
+             data.problem is string &&
+             data.problem.size() >= 5 &&
+             data.problem.size() <= 1000 &&
+             data.preferredDate is string &&
+             data.preferredDate.size() == 10 &&
+             data.preferredTime is string &&
+             data.preferredTime.size() >= 5 &&
+             data.preferredTime.size() <= 30 &&
+             data.status in ['pending', 'approved', 'rejected'] &&
+             data.type in ['In-Clinic', 'Video Consultation'] &&
+             data.keys().hasAll(['patientName', 'phone', 'age', 'gender', 'problem', 'preferredDate', 'preferredTime', 'status', 'type', 'createdAt']) &&
+             data.keys().size() == 10;
+    }
+
+    // Inquiry validator helper (Strict Schema)
+    function isValidInquiry(data) {
+      return data.name is string &&
+             data.name.size() >= 2 &&
+             data.name.size() <= 100 &&
+             data.phone is string &&
+             data.phone.size() >= 8 &&
+             data.phone.size() <= 15 &&
+             data.message is string &&
+             data.message.size() >= 5 &&
+             data.message.size() <= 1000 &&
+             data.keys().hasAll(['name', 'phone', 'message', 'createdAt']) &&
+             data.keys().size() == 4;
+    }
+
+    // Appointments security matches
+    match /appointments/{appointmentId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidAppointment(incoming()) && 
+                    incoming().status == 'pending' && 
+                    incoming().createdAt == request.time;
+      allow update: if isAdmin() && 
+                    isValidAppointment(incoming());
+      allow delete: if isAdmin();
+    }
+
+    // Inquiries security matches
+    match /inquiries/{inquiryId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidInquiry(incoming()) && 
+                    incoming().createdAt == request.time;
+      allow update: if false; // Inquiries are write-once, immutable
+      allow delete: if isAdmin();
+    }
+  }
+}
